@@ -87,8 +87,6 @@ h2{font-size:32px;margin:8px 0 0}
  <nav class="nav">
   <button class="active" data-page="home"><span class="ico">⌂</span>Accueil</button>
   <button data-page="discover"><span class="ico">🚆</span>Descubrir<br>la SNCF</button>
-  <button data-page="sector"><span class="ico">📊</span>Sector<br>de actividad</button>
-  <button data-page="team"><span class="ico">👥</span>Colaboradores</button>
   <button data-page="interview"><span class="ico">💬</span>Interview</button>
   <button data-page="quiz"><span class="ico">🏆</span>Quiz</button>
  </nav>
@@ -140,16 +138,6 @@ h2{font-size:32px;margin:8px 0 0}
  </div>
 </section>
 
-<section id="sector" class="content page" hidden>
- <div class="section-head"><div><div class="kicker">SECTOR DE ACTIVIDAD</div><h2>El transporte ferroviario</h2><p class="lead">La actividad principal de SNCF está relacionada con los trenes.</p></div><button class="action" data-open="home">Volver al inicio</button></div>
- <div class="panel"><div><h3>¿Qué hace SNCF?</h3><p>SNCF transporta pasajeros y mercancías.</p><p>Los trenes conectan ciudades y regiones.</p><p>Su sector es el transporte ferroviario.</p></div><img src="https://images.unsplash.com/photo-1532105956626-9569c03602f6?auto=format&fit=crop&w=1000&q=85" alt="TGV INOUI de pasajeros en una estación"></div>
-</section>
-
-<section id="team" class="content page" hidden>
- <div class="section-head"><div><div class="kicker">EL EQUIPO</div><h2>Los colaboradores</h2><p class="lead">Muchas personas trabajan juntas en SNCF.</p></div><button class="action" data-open="home">Volver al inicio</button></div>
- <div class="panel"><div><h3>Un equipo importante</h3><p>Hay conductores, técnicos y agentes de estación.</p><p>Todos ayudan a los viajeros.</p><p>SNCF tiene unos 284 000 colaboradores, según mi presentación.</p></div><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85" alt="Equipo de trabajo"></div>
-</section>
-
 <section id="interview" class="content page" hidden>
  <div class="section-head"><div><div class="kicker">CONVERSACIÓN</div><h2>Chat con un empleado SNCF</h2><p class="lead">Una pequeña conversación para descubrir SNCF.</p></div><button class="action" data-open="home">Volver al inicio</button></div>
  <div class="chat-window"><div class="chat-header"><div class="chat-avatar">🧑‍💼</div><div><strong>Empleado SNCF</strong><small><i></i> En línea</small></div><b class="chat-logo">SNCF</b></div>
@@ -170,7 +158,24 @@ const pages=[...document.querySelectorAll('.page')],nav=[...document.querySelect
 function openPage(id){pages.forEach(p=>p.hidden=p.id!==id);nav.forEach(n=>n.classList.toggle('active',n.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.page)));
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.open)));
-const chatDialogue=[["mine","¿Cuál es la actividad de SNCF?"],["theirs","SNCF trabaja en el transporte ferroviario."],["mine","¿Qué transporta SNCF?"],["theirs","Transporta pasajeros y también mercancías."],["mine","¿Qué trenes utiliza SNCF?"],["theirs","Utiliza trenes como el TGV y el TER."],["mine","¿Muchas personas trabajan en SNCF?"],["theirs","¡Sí! Muchas personas trabajan juntas para ayudar a los viajeros."]];
+const chatDialogue=[
+["mine","¿Cuál es la actividad de SNCF?"],
+["theirs","SNCF trabaja en el transporte ferroviario."],
+["mine","¿Cuál es el sector de actividad de SNCF?"],
+["theirs","Su sector es el transporte ferroviario: la actividad principal de SNCF está relacionada con los trenes."],
+["mine","¿Qué transporta SNCF?"],
+["theirs","Transporta pasajeros y también mercancías."],
+["mine","¿Dónde viajan los trenes de SNCF?"],
+["theirs","Los trenes conectan ciudades y regiones."],
+["mine","¿Qué trenes utiliza SNCF?"],
+["theirs","Utiliza trenes como el TGV y el TER."],
+["mine","¿Muchas personas trabajan en SNCF?"],
+["theirs","¡Sí! Muchas personas trabajan juntas para ayudar a los viajeros. SNCF tiene unos 284 000 colaboradores."],
+["mine","¿Qué trabajos hay en SNCF?"],
+["theirs","Hay conductores, técnicos y agentes de estación."],
+["mine","¿Para qué trabajan todos juntos?"],
+["theirs","Todos ayudan a los viajeros."]
+];
 let chatIndex=0;
 function addChatMessage(){if(chatIndex>=chatDialogue.length){document.getElementById('chat-hint').textContent='¡Gracias por esta conversación!';document.getElementById('chat-next').textContent='Reiniciar';chatIndex=chatDialogue.length+1;return;}const [who,message]=chatDialogue[chatIndex++];const mine=who==='mine';const line=document.createElement('div');line.className='chat-line '+who;const avatar=document.createElement('div');avatar.className='chat-avatar mini';avatar.textContent=mine?'🤔':'🧑‍💼';const wrap=document.createElement('div');const name=document.createElement('small');name.textContent=mine?'Nolhan':'Empleado SNCF';const bubble=document.createElement('p');bubble.className='bubble'+(mine?' mine-bubble':'');bubble.textContent=message;wrap.append(name,bubble);line.append(avatar,wrap);document.getElementById('chat-extra').append(line);const box=document.getElementById('chat-messages');box.scrollTop=box.scrollHeight;if(chatIndex===chatDialogue.length){document.getElementById('chat-hint').textContent='La conversación está casi terminada.';document.getElementById('chat-next').textContent='Terminar';}}
 document.getElementById('chat-next').onclick=()=>{if(chatIndex>chatDialogue.length){chatIndex=0;document.getElementById('chat-extra').innerHTML='';document.getElementById('chat-hint').textContent='Pulsa «Enviar» para continuar la conversación.';document.getElementById('chat-next').textContent='Enviar ➤';return;}addChatMessage();};
