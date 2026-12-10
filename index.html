@@ -191,7 +191,7 @@ const chatDialogue=[
 ["mine","¿Para qué trabajan todos juntos?"],
 ["theirs","Todos ayudan a los viajeros."],
 ["mine","¿Tiene el grupo SNCF una fuerte presencia internacional?"],
-["theirs","Sí, el grupo SNCF tiene una presencia internacional muy fuerte."],
+["theirs","Sí, el grupo SNCF tiene una presencia internacional muy fuerte."]
 ];
 let chatIndex=0;
 function addChatMessage(){if(chatIndex>=chatDialogue.length){document.getElementById('chat-hint').textContent='¡Gracias por esta conversación!';document.getElementById('chat-next').textContent='Reiniciar';chatIndex=chatDialogue.length+1;return;}const [who,message]=chatDialogue[chatIndex++];const mine=who==='mine';const line=document.createElement('div');line.className='chat-line '+who;const avatar=document.createElement('div');avatar.className='chat-avatar mini';avatar.textContent=mine?'🤔':'🧑‍💼';const wrap=document.createElement('div');const name=document.createElement('small');name.textContent=mine?'Nolhan':'Empleado SNCF';const bubble=document.createElement('p');bubble.className='bubble'+(mine?' mine-bubble':'');bubble.textContent=message;wrap.append(name,bubble);line.append(avatar,wrap);document.getElementById('chat-extra').append(line);const box=document.getElementById('chat-messages');box.scrollTop=box.scrollHeight;if(chatIndex===chatDialogue.length){document.getElementById('chat-hint').textContent='La conversación está casi terminada.';document.getElementById('chat-next').textContent='Terminar';}}
